@@ -1,0 +1,134 @@
+<div class="event-management">
+  <div class="flex justify-content-between align-items-center mb-4">
+    <h3>Gestión de Eventos</h3>
+    <button pButton icon="pi pi-plus" label="Nuevo Evento" 
+            (click)="showEventDialog()" class="p-button-success"></button>
+  </div>
+
+  <p-table [value]="events" [paginator]="true" [rows]="10" 
+           [rowsPerPageOptions]="[10, 20, 50]" [loading]="false">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Nombre</th>
+        <th>Tipo</th>
+        <th>Fecha</th>
+        <th>Lugar</th>
+        <th>Organizador</th>
+        <th>Estado</th>
+        <th>Participantes</th>
+        <th>Acciones</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-event>
+      <tr>
+        <td>{{ event.name }}</td>
+        <td>
+          <span [class]="'event-badge event-' + event.type">
+            {{ getEventTypeLabel(event.type) }}
+          </span>
+        </td>
+        <td>{{ event.date | date:'dd/MM/yyyy' }}</td>
+        <td>{{ event.location }}</td>
+        <td>{{ event.organizer }}</td>
+        <td>
+          <span [class]="'status-badge ' + getStatusBadgeClass(event.status)">
+            {{ getStatusLabel(event.status) }}
+          </span>
+        </td>
+        <td>{{ event.currentParticipants }}/{{ event.maxParticipants }}</td>
+        <td>
+          <div class="flex gap-2">
+            <button pButton icon="pi pi-pencil" class="p-button-secondary p-button-sm"
+                    (click)="showEventDialog(event)"></button>
+            <button pButton icon="pi pi-trash" class="p-button-danger p-button-sm"
+                    (click)="deleteEvent(event.id)"></button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="8" class="text-center">No hay eventos registrados</td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <p-dialog [header]="isEditing ? 'Editar Evento' : 'Nuevo Evento'" 
+            [(visible)]="displayEventDialog" [style]="{width: '600px'}" [modal]="true">
+    <form [formGroup]="eventForm" (ngSubmit)="saveEvent()">
+      <div class="p-fluid grid">
+        <div class="field col-12">
+          <label for="name">Nombre del Evento *</label>
+          <input id="name" type="text" pInputText formControlName="name" 
+                 placeholder="Ingrese el nombre del evento">
+          <small *ngIf="eventForm.get('name')?.invalid && eventForm.get('name')?.touched" 
+                 class="p-error">
+            El nombre es requerido y debe tener al menos 3 caracteres
+          </small>
+        </div>
+        
+        <div class="field col-12">
+          <label for="description">Descripción *</label>
+          <textarea id="description" pInputTextarea formControlName="description" 
+                    rows="3" placeholder="Descripción detallada del evento"></textarea>
+          <small *ngIf="eventForm.get('description')?.invalid && eventForm.get('description')?.touched" 
+                 class="p-error">
+            La descripción es requerida y debe tener al menos 10 caracteres
+          </small>
+        </div>
+        
+        <div class="field col-6">
+          <label for="type">Tipo de Evento *</label>
+          <p-dropdown id="type" [options]="eventTypes" formControlName="type"
+                     optionLabel="label" optionValue="value"></p-dropdown>
+        </div>
+        
+        <div class="field col-6">
+          <label for="date">Fecha *</label>
+          <input id="date" type="date" pInputText formControlName="date">
+          <small *ngIf="eventForm.get('date')?.invalid && eventForm.get('date')?.touched" 
+                 class="p-error">
+            La fecha es requerida
+          </small>
+        </div>
+        
+        <div class="field col-6">
+          <label for="location">Lugar *</label>
+          <input id="location" type="text" pInputText formControlName="location" 
+                 placeholder="Lugar del evento">
+          <small *ngIf="eventForm.get('location')?.invalid && eventForm.get('location')?.touched" 
+                 class="p-error">
+            El lugar es requerido
+          </small>
+        </div>
+        
+        <div class="field col-6">
+          <label for="organizer">Organizador *</label>
+          <input id="organizer" type="text" pInputText formControlName="organizer" 
+                 placeholder="Organizador del evento">
+          <small *ngIf="eventForm.get('organizer')?.invalid && eventForm.get('organizer')?.touched" 
+                 class="p-error">
+            El organizador es requerido
+          </small>
+        </div>
+        
+        <div class="field col-12">
+          <label for="maxParticipants">Máximo de Participantes *</label>
+          <p-inputNumber id="maxParticipants" formControlName="maxParticipants" 
+                        [min]="1" [max]="1000" mode="decimal"></p-inputNumber>
+          <small *ngIf="eventForm.get('maxParticipants')?.invalid && eventForm.get('maxParticipants')?.touched" 
+                 class="p-error">
+            El número de participantes debe ser entre 1 y 1000
+          </small>
+        </div>
+      </div>
+      
+      <div class="flex justify-content-end gap-2 mt-3">
+        <button pButton type="button" label="Cancelar" 
+                (click)="displayEventDialog = false" class="p-button-secondary"></button>
+        <button pButton type="submit" label="{{ isEditing ? 'Actualizar' : 'Guardar' }}" 
+                [disabled]="!eventForm.valid" class="p-button-success"></button>
+      </div>
+    </form>
+  </p-dialog>
+</div>

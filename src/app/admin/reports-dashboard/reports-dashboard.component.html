@@ -1,0 +1,76 @@
+<div class="reports-dashboard">
+  <h3>Reportes y Análisis</h3>
+  
+  <div class="grid mb-4">
+    <div class="col-12 md:col-3">
+      <p-card>
+        <div class="text-center">
+          <h2 class="m-0 text-utm-primary">24</h2>
+          <p class="m-0">Eventos Totales</p>
+        </div>
+      </p-card>
+    </div>
+    <div class="col-12 md:col-3">
+      <p-card>
+        <div class="text-center">
+          <h2 class="m-0 text-utm-primary">156</h2>
+          <p class="m-0">Evaluaciones</p>
+        </div>
+      </p-card>
+    </div>
+    <div class="col-12 md:col-3">
+      <p-card>
+        <div class="text-center">
+          <h2 class="m-0 text-utm-primary">8.7</h2>
+          <p class="m-0">Puntuación Promedio</p>
+        </div>
+      </p-card>
+    </div>
+    <div class="col-12 md:col-3">
+      <p-card>
+        <div class="text-center">
+          <h2 class="m-0 text-utm-primary">12</h2>
+          <p class="m-0">Jurados Activos</p>
+        </div>
+      </p-card>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="col-12 lg:col-8">
+      <p-card header="Tendencia de Eventos">
+        <p-chart type="line" [data]="basicData" [options]="basicOptions"></p-chart>
+      </p-card>
+    </div>
+    <div class="col-12 lg:col-4">
+      <p-card header="Distribución por Tipo">
+        <p>Gráfico de distribución por tipo de evento...</p>
+      </p-card>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <p-card header="Análisis de Sentimiento (IA)">
+      <div class="grid">
+        <div class="col-12 md:col-4">
+          <div class="text-center p-3 border-round bg-green-100">
+            <h3 class="text-green-600 m-0">75%</h3>
+            <p class="m-0">Comentarios Positivos</p>
+          </div>
+        </div>
+        <div class="col-12 md:col-4">
+          <div class="text-center p-3 border-round bg-yellow-100">
+            <h3 class="text-yellow-600 m-0">20%</h3>
+            <p class="m-0">Comentarios Neutrales</p>
+          </div>
+        </div>
+        <div class="col-12 md:col-4">
+          <div class="text-center p-3 border-round bg-red-100">
+            <h3 class="text-red-600 m-0">5%</h3>
+            <p class="m-0">Comentarios Negativos</p>
+          </div>
+        </div>
+      </div>
+    </p-card>
+  </div>
+</div>

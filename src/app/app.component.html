@@ -1,0 +1,30 @@
+<div class="app-container">
+  <!-- Header simplificado -->
+  <header *ngIf="showHeader" class="app-header">
+    <div class="header-content">
+      <h1>Sistema de Evaluación de Eventos UTM</h1>
+      <nav>
+        <a routerLink="/auth/login" *ngIf="!isAuthenticated">Login</a>
+        <a routerLink="/dashboard" *ngIf="isAuthenticated">Dashboard</a>
+        <button *ngIf="isAuthenticated" (click)="logout()">Cerrar Sesión</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="app-main">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Footer simplificado -->
+  <footer *ngIf="showFooter" class="app-footer">
+    <div class="footer-content">
+      <p>Universidad Técnica de Manabí - Sistema de Evaluación de Eventos</p>
+    </div>
+  </footer>
+
+  <!-- Loading simplificado -->
+  <div *ngIf="loading" class="loading-overlay">
+    <div class="loading-spinner">Cargando...</div>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+.admin-dashboard {
+  h1 {
+    color: #007238;
+    margin-bottom: 0.5rem;
+  }
+  
+  p {
+    color: #666;
+    margin-bottom: 2rem;
+  }
+}
+
+:host ::ng-deep {
+  .p-tabview-nav {
+    background: #f8f9fa;
+  }
+  
+  .p-tabview-nav-link {
+    padding: 1rem 1.5rem;
+  }
+}

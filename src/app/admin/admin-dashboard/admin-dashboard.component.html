@@ -1,0 +1,26 @@
+<div class="admin-dashboard">
+  <div class="grid">
+    <div class="col-12">
+      <h1>Panel de Administración</h1>
+      <p>Bienvenido al sistema de evaluación de eventos UTM</p>
+    </div>
+  </div>
+
+  <p-tabView>
+    <p-tabPanel header="Gestión de Eventos">
+      <app-event-management></app-event-management>
+    </p-tabPanel>
+    
+    <p-tabPanel header="Constructor de Métricas">
+      <app-metric-builder></app-metric-builder>
+    </p-tabPanel>
+    
+    <p-tabPanel header="Gestión de Jurados">
+      <app-jury-management></app-jury-management>
+    </p-tabPanel>
+    
+    <p-tabPanel header="Reportes y Análisis">
+      <app-reports-dashboard></app-reports-dashboard>
+    </p-tabPanel>
+  </p-tabView>
+</div>
